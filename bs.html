@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Learn Bootstrap 5 - Responsive CSS framework explained with examples and live demos by Aashna Bhandari">
+<meta name="author" content="Aashna Bhandari">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>Bootstrap 5 | Aashna Bhandari</title>
+<style>
+:root{--primary:#522B5B;--secondary:#854F6C;--accent:#DFB6B2;--light:#F9F0F0;--dark:#1a1a2e;--bs-purple:#7952b3;--bs-light:#9b72cf;--shadow:0 10px 40px rgba(82,43,91,0.12);--tr:all 0.35s cubic-bezier(0.4,0,0.2,1)}
+*{box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;color:var(--dark);line-height:1.7;overflow-x:hidden}
+.navbar{background:rgba(82,43,91,0.97)!important;backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(0,0,0,0.15)}
+.logo-img{border-radius:10px;border:2px solid rgba(255,255,255,0.15);transition:var(--tr)}
+.logo-img:hover{transform:scale(1.05);border-color:var(--accent)}
+.nav-link{font-weight:500;transition:var(--tr);position:relative;padding:0.5rem 0.85rem!important}
+.nav-link::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:0;height:2px;background:var(--accent);transition:width 0.3s ease}
+.nav-link:hover::after,.nav-link.active::after{width:60%}
+.page-hero{background:linear-gradient(135deg,#563d7c 0%,#7952b3 60%,#9b72cf 100%);color:white;padding:6rem 0 4rem;margin-top:65px;position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;top:-80px;right:-80px;width:400px;height:400px;background:rgba(255,255,255,0.05);border-radius:50%}
+.hero-badge{display:inline-block;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:50px;padding:0.35rem 1rem;font-size:0.8rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;margin-bottom:1rem}
+.page-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:800}
+.section-eyebrow{display:inline-block;text-transform:uppercase;letter-spacing:2px;font-size:0.75rem;font-weight:700;color:var(--secondary);margin-bottom:0.5rem}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.2rem);color:var(--primary);margin-bottom:1rem}
+.divider{width:60px;height:3px;background:linear-gradient(to right,var(--bs-purple),var(--bs-light));border-radius:2px;margin:0 auto 2.5rem}
+.info-card{border:1px solid rgba(82,43,91,0.1);border-radius:20px;padding:2rem;transition:var(--tr);box-shadow:0 4px 20px rgba(82,43,91,0.06);background:white;height:100%;position:relative;overflow:hidden}
+.info-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(to right,var(--bs-purple),var(--bs-light));transform:scaleX(0);transform-origin:left;transition:transform 0.4s ease}
+.info-card:hover::before{transform:scaleX(1)}
+.info-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.icon-box{width:56px;height:56px;background:linear-gradient(135deg,#ede8f5,#d4c3ed);border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem}
+.icon-box i{font-size:1.5rem;color:var(--bs-purple)}
+.info-card h4{font-family:'Playfair Display',serif;color:var(--primary);margin-bottom:0.6rem}
+.code-block{background:#1e1e2e;border-radius:14px;padding:1.5rem;color:#cdd6f4;font-family:'Courier New',monospace;font-size:0.88rem;line-height:1.7;overflow-x:auto;margin:1rem 0}
+.tag{color:#f38ba8}.attr{color:#fab387}.val{color:#a6e3a1}.cm{color:#6c7086;font-style:italic}.kw{color:#cba6f7}
+.topic-img{width:100%;height:280px;object-fit:cover;border-radius:16px;box-shadow:var(--shadow)}
+.bs-badge{display:inline-block;background:#ede8f5;color:var(--bs-purple);border:1px solid #d4c3ed;border-radius:6px;padding:2px 8px;font-family:monospace;font-size:0.85rem;font-weight:600}
+.live-demo{background:var(--light);border:2px dashed var(--accent);border-radius:16px;padding:2rem;margin:1.5rem 0}
+.live-demo h5{color:var(--primary);font-weight:600;margin-bottom:1rem;font-size:0.9rem;text-transform:uppercase;letter-spacing:1px}
+/* Live demo specific */
+.grid-col{background:linear-gradient(135deg,var(--bs-purple),var(--bs-light));color:white;border-radius:8px;padding:0.5rem 0.25rem;text-align:center;font-size:0.78rem;font-weight:600}
+.grid-col-alt{background:rgba(121,82,179,0.15);color:var(--bs-purple);border:2px solid var(--bs-light);border-radius:8px;padding:0.5rem 0.25rem;text-align:center;font-size:0.78rem;font-weight:600}
+.demo-btn{display:inline-block;padding:0.6rem 1.4rem;background:var(--bs-purple);color:white;border-radius:8px;border:none;cursor:pointer;font-weight:600;transition:all 0.3s ease;margin:3px}
+.demo-btn:hover{background:var(--primary);transform:translateY(-2px);box-shadow:0 8px 20px rgba(82,43,91,0.3)}
+.demo-btn-outline{background:transparent;color:var(--bs-purple);border:2px solid var(--bs-purple)}
+.demo-btn-outline:hover{background:var(--bs-purple);color:white}
+.demo-card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.08);max-width:220px}
+.demo-card-img{height:60px;background:linear-gradient(135deg,var(--bs-purple),var(--bs-light));display:flex;align-items:center;justify-content:center;color:white;font-size:1.4rem}
+.demo-card-body{padding:0.75rem 1rem}
+footer{background:var(--primary);color:rgba(255,255,255,0.85);padding:4rem 0 2rem}
+footer h6{color:white;font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:0.75rem;margin-bottom:1.2rem}
+footer a{color:rgba(255,255,255,0.6);text-decoration:none;display:block;margin-bottom:0.5rem;font-size:0.9rem;transition:var(--tr)}
+footer a:hover{color:var(--accent);padding-left:4px}
+.social-icon{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;background:rgba(255,255,255,0.08);border-radius:10px;color:white;margin-right:0.5rem;margin-bottom:0.5rem;transition:var(--tr)}
+.social-icon:hover{background:var(--secondary);color:white;transform:translateY(-3px)}
+.top-move{position:fixed;right:25px;bottom:25px;z-index:999;background:linear-gradient(135deg,var(--primary),var(--secondary));width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transition:var(--tr)}
+.top-move.visible{opacity:1;pointer-events:all}
+.top-move i{color:white}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html">
+      <img src="logo.png" alt="Logo" width="46" height="46" class="logo-img">
+      <span class="d-none d-md-inline" style="color:white">Portfolio</span>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="fullstack.html">Full Stack</a></li>
+        <li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li>
+        <li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li>
+        <li class="nav-item"><a class="nav-link" href="js.html">JavaScript</a></li>
+        <li class="nav-item"><a class="nav-link active" href="bs.html">Bootstrap</a></li>
+      </ul>
+      <div class="d-flex ms-3 gap-2 mt-3 mt-lg-0"></div>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="hero-badge"><i class="fab fa-bootstrap me-1"></i> Bootstrap 5</span>
+    <h1 class="mt-2 mb-3">Bootstrap 5</h1>
+    <p style="opacity:0.88;max-width:560px;font-size:1.05rem;font-weight:300">Bootstrap is the world's most popular CSS framework. It gives you a responsive grid, pre-built components, and powerful utilities — so you can build beautiful websites faster.</p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row align-items-center g-5 mb-5">
+      <div class="col-lg-6">
+        <span class="section-eyebrow">Introduction</span>
+        <h2 class="section-title">What is Bootstrap?</h2>
+        <p>Bootstrap is a free, open-source <strong>front-end CSS framework</strong> originally created by Twitter. Rather than writing every style from scratch, Bootstrap provides ready-made classes you apply directly to HTML elements — and they instantly become styled, responsive, and consistent.</p>
+        <p>At its core, Bootstrap gives you three things: a <strong>12-column grid</strong> for layouts, <strong>components</strong> like navbars, cards, and modals, and <strong>utility classes</strong> for spacing, colors, and typography — all mobile-first by default.</p>
+        <p>Bootstrap 5 removed the jQuery dependency, making it lighter and faster, while adding new components like Offcanvas and improved utilities to give developers even more control.</p>
+      </div>
+      <div class="col-lg-6">
+        <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=700&auto=format&fit=crop&q=80" class="topic-img" alt="Bootstrap Development">
+      </div>
+    </div>
+
+    <div class="text-center mb-2"><span class="section-eyebrow">Grid System</span></div>
+    <h2 class="section-title text-center">The 12-Column Grid</h2>
+    <div class="divider"></div>
+    <div class="row g-4 mb-5">
+      <div class="col-lg-7">
+        <p>Bootstrap's grid is built on <strong>flexbox</strong> and splits every row into 12 equal columns. You control how wide each element is by choosing how many columns it spans. Combine breakpoint prefixes (<span class="bs-badge">sm</span> <span class="bs-badge">md</span> <span class="bs-badge">lg</span> <span class="bs-badge">xl</span>) to create layouts that automatically adapt to any screen size.</p>
+        <div class="code-block"><span class="cm">&lt;!-- Three equal columns --&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"row"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"col-4"</span><span class="tag">&gt;</span>One<span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"col-4"</span><span class="tag">&gt;</span>Two<span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"col-4"</span><span class="tag">&gt;</span>Three<span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/div&gt;</span>
+
+<span class="cm">&lt;!-- Responsive: full on mobile, half on tablet, third on desktop --&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"row g-4"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"col-12 col-md-6 col-lg-4"</span><span class="tag">&gt;</span>...<span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"col-12 col-md-6 col-lg-4"</span><span class="tag">&gt;</span>...<span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"col-12 col-md-6 col-lg-4"</span><span class="tag">&gt;</span>...<span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/div&gt;</span></div>
+      </div>
+      <div class="col-lg-5">
+        <div class="live-demo">
+          <h5><i class="fas fa-eye me-2"></i>Live Grid Preview</h5>
+          <div class="row g-1 mb-1">
+            <div class="col-4"><div class="grid-col">col-4</div></div>
+            <div class="col-4"><div class="grid-col">col-4</div></div>
+            <div class="col-4"><div class="grid-col">col-4</div></div>
+          </div>
+          <div class="row g-1 mb-1">
+            <div class="col-8"><div class="grid-col-alt">col-8</div></div>
+            <div class="col-4"><div class="grid-col-alt">col-4</div></div>
+          </div>
+          <div class="row g-1">
+            <div class="col-12"><div class="grid-col">col-12 (full width)</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mb-2"><span class="section-eyebrow">Components & Utilities</span></div>
+    <h2 class="section-title text-center">Core Bootstrap Features</h2>
+    <div class="divider"></div>
+    <div class="row g-4 mb-5">
+      <div class="col-md-4">
+        <div class="info-card">
+          <div class="icon-box"><i class="fas fa-th-large"></i></div>
+          <h4>Components</h4>
+          <p>Bootstrap ships with dozens of ready-to-use UI components. Add a class name — get a polished, interactive element. No custom CSS needed.</p>
+          <div class="code-block" style="font-size:0.8rem"><span class="cm">&lt;!-- Card --&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"card"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"card-body"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;h5</span> <span class="attr">class=</span><span class="val">"card-title"</span><span class="tag">&gt;</span>Title<span class="tag">&lt;/h5&gt;</span>
+    <span class="tag">&lt;p</span> <span class="attr">class=</span><span class="val">"card-text"</span><span class="tag">&gt;</span>Text<span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/div&gt;</span></div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="info-card">
+          <div class="icon-box"><i class="fas fa-magic"></i></div>
+          <h4>Utility Classes</h4>
+          <p>Hundreds of single-purpose classes handle spacing, colors, text, flexbox, and more — apply styles directly in HTML without writing a line of CSS.</p>
+          <div class="code-block" style="font-size:0.8rem"><span class="cm">/* Spacing */</span>
+<span class="kw">mt-3  mb-4  px-2  py-5</span>
+
+<span class="cm">/* Flexbox */</span>
+<span class="kw">d-flex  gap-3  align-items-center</span>
+
+<span class="cm">/* Text */</span>
+<span class="kw">fw-bold  text-muted  text-center</span></div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="info-card">
+          <div class="icon-box"><i class="fas fa-mobile-alt"></i></div>
+          <h4>Mobile-First</h4>
+          <p>Bootstrap is built mobile-first — styles apply to small screens by default and scale up. Use breakpoint prefixes to control layout at each size.</p>
+          <div class="code-block" style="font-size:0.8rem"><span class="cm">&lt;!-- Hide on mobile, show on lg --&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"d-none d-lg-block"</span><span class="tag">&gt;</span>
+  Desktop only
+<span class="tag">&lt;/div&gt;</span>
+
+<span class="cm">&lt;!-- Stack on mobile, side by side on md --&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"col-12 col-md-6"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/div&gt;</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mb-2"><span class="section-eyebrow">Interactive Demos</span></div>
+    <h2 class="section-title text-center">See Bootstrap in Action</h2>
+    <div class="divider"></div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="live-demo text-center">
+          <h5>🔘 Buttons</h5>
+          <p style="font-size:0.85rem;color:#555">Bootstrap buttons styled with just class names — hover to see the transition effect.</p>
+          <div class="mt-2">
+            <button class="demo-btn">Primary</button>
+            <button class="demo-btn demo-btn-outline">Outline</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="live-demo text-center">
+          <h5>🃏 Card Component</h5>
+          <p style="font-size:0.85rem;color:#555">A Bootstrap card — image area, title, text and a button, all zero custom CSS.</p>
+          <div class="demo-card mx-auto mt-2">
+            <div class="demo-card-img"><i class="fas fa-image"></i></div>
+            <div class="demo-card-body">
+              <strong style="font-size:0.88rem">Card Title</strong>
+              <p style="font-size:0.78rem;margin:4px 0 8px">Some quick card text.</p>
+              <button class="demo-btn" style="font-size:0.78rem;padding:0.3rem 0.8rem">Go →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="live-demo text-center">
+          <h5>🏷️ Badges & Alerts</h5>
+          <p style="font-size:0.85rem;color:#555">Pre-built status indicators using Bootstrap's semantic color utilities.</p>
+          <div class="mt-2">
+            <span class="badge bg-success me-1">Success</span>
+            <span class="badge bg-danger me-1">Danger</span>
+            <span class="badge bg-warning text-dark">Warning</span>
+          </div>
+          <div class="alert alert-primary mt-3 py-2 mb-0" style="font-size:0.82rem;border-radius:10px">
+            <i class="fas fa-info-circle me-1"></i> This is a Bootstrap alert!
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4"><h6>Aashna Bhandari</h6><p style="font-size:0.85rem;color:rgba(255,255,255,0.5)">Full Stack Development Portfolio — learn, build, and grow through structured web development content.</p></div>
+      <div class="col-lg-2 col-6"><h6>Pages</h6><a href="index.html">Home</a><a href="fullstack.html">Full Stack</a><a href="html.html">HTML</a><a href="css.html">CSS</a><a href="js.html">JavaScript</a><a href="bs.html">Bootstrap</a></div>
+      <div class="col-lg-4"><h6>Connect</h6>
+        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a><a href="#" class="social-icon"><i class="fab fa-twitter"></i></a><a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a><a href="#" class="social-icon"><i class="fab fa-instagram"></i></a><a href="https://wa.me/9779847237583" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <hr style="border-color:rgba(255,255,255,0.1);margin:2.5rem 0 1.5rem">
+    <p class="text-center" style="font-size:0.82rem;color:rgba(255,255,255,0.45)">&copy; 2026 Aashna Bhandari. All rights reserved.</p>
+  </div>
+</footer>
+<div class="top-move" id="move-top"><i class="fas fa-arrow-up"></i></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/js/bootstrap.bundle.min.js"></script>
+<script>const tb=document.getElementById('move-top');window.addEventListener('scroll',()=>tb.classList.toggle('visible',window.pageYOffset>300));tb.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));</script>
+</body>
+</html>

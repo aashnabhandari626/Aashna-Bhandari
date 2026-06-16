@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Learn JavaScript - the programming language of the web with interactive examples">
+<meta name="author" content="Aashna Bhandari">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>JavaScript | Aashna Bhandari</title>
+<style>
+:root{--primary:#522B5B;--secondary:#854F6C;--accent:#DFB6B2;--light:#F9F0F0;--dark:#1a1a2e;--js-yellow:#f7df1e;--js-dark:#323330;--shadow:0 10px 40px rgba(82,43,91,0.12);--tr:all 0.35s cubic-bezier(0.4,0,0.2,1)}
+*{box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;color:var(--dark);line-height:1.7;overflow-x:hidden}
+.navbar{background:rgba(82,43,91,0.97)!important;backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(0,0,0,0.15)}
+.logo-img{border-radius:10px;border:2px solid rgba(255,255,255,0.15);transition:var(--tr)}
+.logo-img:hover{transform:scale(1.05);border-color:var(--accent)}
+.nav-link{font-weight:500;transition:var(--tr);position:relative;padding:0.5rem 0.85rem!important}
+.nav-link::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:0;height:2px;background:var(--accent);transition:width 0.3s ease}
+.nav-link:hover::after,.nav-link.active::after{width:60%}
+.btn-register{background:linear-gradient(135deg,var(--accent),var(--secondary));color:white;border:none;border-radius:50px;padding:0.4rem 1.2rem;font-weight:600}
+.btn-register:hover{opacity:0.88;color:white}
+.page-hero{background:linear-gradient(135deg,var(--js-dark) 0%,#4a4a2a 60%,#6b6b2a 100%);color:white;padding:6rem 0 4rem;margin-top:65px;position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;top:-80px;right:-80px;width:400px;height:400px;background:rgba(247,223,30,0.05);border-radius:50%}
+.hero-badge{display:inline-block;background:rgba(247,223,30,0.15);border:1px solid rgba(247,223,30,0.4);border-radius:50px;padding:0.35rem 1rem;font-size:0.8rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;margin-bottom:1rem;color:var(--js-yellow)}
+.page-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:800}
+.section-eyebrow{display:inline-block;text-transform:uppercase;letter-spacing:2px;font-size:0.75rem;font-weight:700;color:var(--secondary);margin-bottom:0.5rem}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.2rem);color:var(--primary);margin-bottom:1rem}
+.divider{width:60px;height:3px;background:linear-gradient(to right,var(--js-dark),#b8a800);border-radius:2px;margin:0 auto 2.5rem}
+.info-card{border:1px solid rgba(82,43,91,0.1);border-radius:20px;padding:2rem;transition:var(--tr);box-shadow:0 4px 20px rgba(82,43,91,0.06);background:white;height:100%;position:relative;overflow:hidden}
+.info-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(to right,var(--js-dark),#b8a800);transform:scaleX(0);transform-origin:left;transition:transform 0.4s ease}
+.info-card:hover::before{transform:scaleX(1)}
+.info-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.icon-box{width:56px;height:56px;background:linear-gradient(135deg,#fefad4,#fdf3a0);border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem}
+.icon-box i{font-size:1.5rem;color:var(--js-dark)}
+.info-card h4{font-family:'Playfair Display',serif;color:var(--primary);margin-bottom:0.6rem}
+.code-block{background:#1e1e2e;border-radius:14px;padding:1.5rem;color:#cdd6f4;font-family:'Courier New',monospace;font-size:0.88rem;line-height:1.7;overflow-x:auto;margin:1rem 0}
+.kw{color:#cba6f7}.str{color:#a6e3a1}.cm{color:#6c7086;font-style:italic}.fn{color:#89b4fa}.num{color:#fab387}
+.topic-img{width:100%;height:280px;object-fit:cover;border-radius:16px;box-shadow:var(--shadow)}
+.kw-badge{display:inline-block;background:#fefad4;color:var(--js-dark);border:1px solid #e8d900;border-radius:6px;padding:2px 8px;font-family:monospace;font-size:0.85rem;font-weight:600}
+.live-demo{background:var(--light);border:2px dashed var(--accent);border-radius:16px;padding:2rem;margin:1.5rem 0}
+.live-demo h5{color:var(--primary);font-weight:600;margin-bottom:1rem;font-size:0.9rem;text-transform:uppercase;letter-spacing:1px}
+.demo-output{background:var(--js-dark);color:var(--js-yellow);font-family:monospace;border-radius:10px;padding:1rem;min-height:50px;margin-top:0.75rem;font-size:0.9rem}
+footer{background:var(--primary);color:rgba(255,255,255,0.85);padding:4rem 0 2rem}
+footer h6{color:white;font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:0.75rem;margin-bottom:1.2rem}
+footer a{color:rgba(255,255,255,0.6);text-decoration:none;display:block;margin-bottom:0.5rem;font-size:0.9rem;transition:var(--tr)}
+footer a:hover{color:var(--accent);padding-left:4px}
+.social-icon{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;background:rgba(255,255,255,0.08);border-radius:10px;color:white;margin-right:0.5rem;margin-bottom:0.5rem;transition:var(--tr)}
+.social-icon:hover{background:var(--secondary);color:white;transform:translateY(-3px)}
+.top-move{position:fixed;right:25px;bottom:25px;z-index:999;background:linear-gradient(135deg,var(--primary),var(--secondary));width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transition:var(--tr)}
+.top-move.visible{opacity:1;pointer-events:all}
+.top-move i{color:white}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html">
+      <img src="logo.png" alt="Logo" width="46" height="46" class="logo-img">
+      <span class="d-none d-md-inline" style="color:white">Portfolio</span>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="fullstack.html">Full Stack</a></li>
+        <li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li>
+        <li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li>
+        <li class="nav-item"><a class="nav-link active" href="js.html">JavaScript</a></li>
+        <li class="nav-item"><a class="nav-link" href="bs.html">Bootstrap</a></li>
+      </ul>
+      <div class="d-flex ms-3 gap-2 mt-3 mt-lg-0">
+      </div>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="hero-badge"><i class="fab fa-js-square me-1"></i> ES6+</span>
+    <h1 class="mt-2 mb-3">JavaScript</h1>
+    <p style="opacity:0.88;max-width:560px;font-size:1.05rem;font-weight:300">The programming language of the web. JavaScript brings pages to life — handling user interactions, fetching data, and powering everything from simple buttons to complex web apps.</p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row align-items-center g-5 mb-5">
+      <div class="col-lg-6">
+        <span class="section-eyebrow">Introduction</span>
+        <h2 class="section-title">What is JavaScript?</h2>
+        <p>JavaScript (JS) is a lightweight, interpreted programming language that runs directly in the browser. It is the only language natively understood by all web browsers, making it the universal language of the web.</p>
+        <p>While HTML gives structure and CSS gives style, <strong>JavaScript gives behavior</strong>. It can react to clicks, validate forms, animate elements, load data from servers without refreshing the page (AJAX), and much more.</p>
+        <p>With the introduction of <strong>Node.js</strong>, JavaScript can now also run on the server side — making it possible to use a single language for both front-end and back-end development.</p>
+      </div>
+      <div class="col-lg-6">
+        <img src="https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=700&auto=format&fit=crop&q=80" class="topic-img" alt="JavaScript Code">
+      </div>
+    </div>
+
+    <div class="text-center mb-2"><span class="section-eyebrow">Core Concepts</span></div>
+    <h2 class="section-title text-center">JavaScript Fundamentals</h2>
+    <div class="divider"></div>
+    <div class="row g-4 mb-5">
+      <div class="col-md-4">
+        <div class="info-card">
+          <div class="icon-box"><i class="fas fa-box-open"></i></div>
+          <h4>Variables & Data Types</h4>
+          <p>Variables store data. Use <span class="kw-badge">let</span> for values that change, <span class="kw-badge">const</span> for values that don't. JavaScript has types: strings, numbers, booleans, arrays, objects, and null/undefined.</p>
+          <div class="code-block" style="font-size:0.8rem"><span class="kw">const</span> name = <span class="str">"Aashna"</span>;
+<span class="kw">let</span> age = <span class="num">22</span>;
+<span class="kw">let</span> isStudent = <span class="kw">true</span>;
+<span class="kw">const</span> skills = [<span class="str">"HTML"</span>,<span class="str">"CSS"</span>,<span class="str">"JS"</span>];
+<span class="kw">const</span> user = { name, age, isStudent };</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="info-card">
+          <div class="icon-box"><i class="fas fa-code-branch"></i></div>
+          <h4>Functions</h4>
+          <p>Functions are reusable blocks of code. ES6 introduced <strong>arrow functions</strong> — a shorter, cleaner syntax. Functions can accept parameters and return values.</p>
+          <div class="code-block" style="font-size:0.8rem"><span class="cm">// Traditional function</span>
+<span class="kw">function</span> <span class="fn">greet</span>(name) {
+  <span class="kw">return</span> <span class="str">`Hello, ${name}!`</span>;
+}
+
+<span class="cm">// Arrow function (ES6)</span>
+<span class="kw">const</span> <span class="fn">greet</span> = (name) =>
+  <span class="str">`Hello, ${name}!`</span>;</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="info-card">
+          <div class="icon-box"><i class="fas fa-random"></i></div>
+          <h4>Conditionals & Loops</h4>
+          <p>Control the flow of your code with <span class="kw-badge">if/else</span> statements and repeat tasks with loops like <span class="kw-badge">for</span>, <span class="kw-badge">while</span>, and the modern <span class="kw-badge">forEach</span> for arrays.</p>
+          <div class="code-block" style="font-size:0.8rem"><span class="kw">if</span> (age >= <span class="num">18</span>) {
+  console.<span class="fn">log</span>(<span class="str">"Adult"</span>);
+} <span class="kw">else</span> {
+  console.<span class="fn">log</span>(<span class="str">"Minor"</span>);
+}
+
+skills.<span class="fn">forEach</span>(s =>
+  console.<span class="fn">log</span>(s));</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+      <div class="col-md-6">
+        <div class="info-card">
+          <div class="icon-box"><i class="fas fa-mouse-pointer"></i></div>
+          <h4>DOM Manipulation</h4>
+          <p>The DOM (Document Object Model) is the browser's representation of your HTML page as a tree of objects. JavaScript can access and modify any element, style, or attribute on the page in real time.</p>
+          <div class="code-block" style="font-size:0.8rem"><span class="cm">// Select elements</span>
+<span class="kw">const</span> btn = document.<span class="fn">getElementById</span>(<span class="str">'myBtn'</span>);
+<span class="kw">const</span> box = document.<span class="fn">querySelector</span>(<span class="str">'.box'</span>);
+
+<span class="cm">// Change content & style</span>
+box.textContent = <span class="str">"Updated!"</span>;
+box.style.color = <span class="str">"purple"</span>;
+box.classList.<span class="fn">add</span>(<span class="str">"highlight"</span>);
+
+<span class="cm">// React to a click</span>
+btn.<span class="fn">addEventListener</span>(<span class="str">'click'</span>, () => {
+  box.style.background = <span class="str">"#f7df1e"</span>;
+});</div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="info-card">
+          <div class="icon-box"><i class="fas fa-clock"></i></div>
+          <h4>Async JavaScript & Fetch</h4>
+          <p>Modern JavaScript handles operations that take time (like loading data from a server) using <span class="kw-badge">async/await</span> and the <span class="kw-badge">fetch</span> API. This lets the page stay responsive while data loads in the background.</p>
+          <div class="code-block" style="font-size:0.8rem"><span class="cm">// Fetch data from an API</span>
+<span class="kw">async function</span> <span class="fn">getUsers</span>() {
+  <span class="kw">const</span> res = <span class="kw">await</span> <span class="fn">fetch</span>(
+    <span class="str">'https://api.example.com/users'</span>
+  );
+  <span class="kw">const</span> data = <span class="kw">await</span> res.<span class="fn">json</span>();
+  console.<span class="fn">log</span>(data);
+}
+<span class="fn">getUsers</span>();</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mb-2"><span class="section-eyebrow">Try It Live</span></div>
+    <h2 class="section-title text-center">Interactive JS Demos</h2>
+    <div class="divider"></div>
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="live-demo">
+          <h5>🧮 Simple Calculator</h5>
+          <div class="row g-2">
+            <div class="col-5"><input type="number" id="n1" class="form-control" placeholder="Number 1"></div>
+            <div class="col-2"><select id="op" class="form-control"><option>+</option><option>-</option><option>×</option><option>÷</option></select></div>
+            <div class="col-5"><input type="number" id="n2" class="form-control" placeholder="Number 2"></div>
+          </div>
+          <button class="btn btn-sm mt-2" style="background:var(--js-dark);color:var(--js-yellow);border-radius:50px;padding:0.5rem 1.5rem;font-weight:600" onclick="
+            const a=parseFloat(document.getElementById('n1').value)||0,
+                  b=parseFloat(document.getElementById('n2').value)||0,
+                  op=document.getElementById('op').value;
+            const r=op=='+'?a+b:op=='-'?a-b:op=='×'?a*b:b!=0?a/b:'Cannot divide by 0';
+            document.getElementById('calcOut').textContent='Result: '+r;">Calculate</button>
+          <div class="demo-output" id="calcOut">Result will appear here...</div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="live-demo">
+          <h5>🎨 DOM Color Changer</h5>
+          <p style="font-size:0.85rem;color:#555">Click the button to randomly change the background color using JavaScript DOM manipulation.</p>
+          <div id="colorBox" style="height:80px;background:#f7df1e;border-radius:12px;margin:0.75rem 0;transition:background 0.5s ease;display:flex;align-items:center;justify-content:center;font-weight:700;color:#323330">JavaScript Yellow</div>
+          <button class="btn btn-sm" style="background:var(--js-dark);color:var(--js-yellow);border-radius:50px;padding:0.5rem 1.5rem;font-weight:600" onclick="
+            const colors=[['#e74c3c','Tomato Red'],['#3498db','Ocean Blue'],['#2ecc71','Emerald Green'],['#9b59b6','Amethyst'],['#f39c12','Sunflower'],['#f7df1e','JavaScript Yellow']];
+            const [c,n]=colors[Math.floor(Math.random()*colors.length)];
+            const b=document.getElementById('colorBox');
+            b.style.background=c;b.textContent=n;">Change Color</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4"><h6>Aashna Bhandari</h6><p style="font-size:0.85rem;color:rgba(255,255,255,0.5)">Full Stack Development Portfolio — learn, build, and grow through structured web development content.</p></div>
+      <div class="col-lg-2 col-6"><h6>Pages</h6><a href="index.html">Home</a><a href="fullstack.html">Full Stack</a><a href="html.html">HTML</a><a href="css.html">CSS</a><a href="js.html">JavaScript</a><a href="bs.html">Bootstrap</a></div>
+      <div class="col-lg-4"><h6>Connect</h6>
+        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a><a href="#" class="social-icon"><i class="fab fa-twitter"></i></a><a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a><a href="#" class="social-icon"><i class="fab fa-instagram"></i></a><a href="https://wa.me/9779847237583" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <hr style="border-color:rgba(255,255,255,0.1);margin:2.5rem 0 1.5rem">
+    <p class="text-center" style="font-size:0.82rem;color:rgba(255,255,255,0.45)">&copy; 2026 Aashna Bhandari. All rights reserved.</p>
+  </div>
+</footer>
+<div class="top-move" id="move-top"><i class="fas fa-arrow-up"></i></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/js/bootstrap.bundle.min.js"></script>
+<script>const tb=document.getElementById('move-top');window.addEventListener('scroll',()=>tb.classList.toggle('visible',window.pageYOffset>300));tb.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));</script>
+</body>
+</html>

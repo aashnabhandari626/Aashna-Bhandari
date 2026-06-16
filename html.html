@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Learn HTML - HyperText Markup Language explained with examples">
+<meta name="author" content="Aashna Bhandari">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>HTML | Aashna Bhandari</title>
+<style>
+:root{--primary:#522B5B;--secondary:#854F6C;--accent:#DFB6B2;--light:#F9F0F0;--dark:#1a1a2e;--shadow:0 10px 40px rgba(82,43,91,0.12);--tr:all 0.35s cubic-bezier(0.4,0,0.2,1)}
+*{box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;color:var(--dark);line-height:1.7;overflow-x:hidden}
+.navbar{background:rgba(82,43,91,0.97)!important;backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(0,0,0,0.15)}
+.navbar-brand{font-family:'Playfair Display',serif;font-size:1.2rem}
+.logo-img{border-radius:10px;border:2px solid rgba(255,255,255,0.15);transition:var(--tr)}
+.logo-img:hover{transform:scale(1.05);border-color:var(--accent)}
+.nav-link{font-weight:500;transition:var(--tr);position:relative;padding:0.5rem 0.85rem!important}
+.nav-link::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:0;height:2px;background:var(--accent);transition:width 0.3s ease}
+.nav-link:hover::after,.nav-link.active::after{width:60%}
+.btn-register{background:linear-gradient(135deg,var(--accent),var(--secondary));color:white;border:none;border-radius:50px;padding:0.4rem 1.2rem;font-weight:600;transition:var(--tr)}
+.btn-register:hover{opacity:0.88;color:white}
+.page-hero{background:linear-gradient(135deg,#224749 0%,#85482e 60%,#ff8c5a 100%);color:white;padding:6rem 0 4rem;margin-top:65px;position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;top:-80px;right:-80px;width:400px;height:400px;background:rgba(255,255,255,0.05);border-radius:50%}
+.hero-badge{display:inline-block;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:50px;padding:0.35rem 1rem;font-size:0.8rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;margin-bottom:1rem}
+.page-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:800}
+.section-eyebrow{display:inline-block;text-transform:uppercase;letter-spacing:2px;font-size:0.75rem;font-weight:700;color:var(--secondary);margin-bottom:0.5rem}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.2rem);color:var(--primary);margin-bottom:1rem}
+.divider{width:60px;height:3px;background:linear-gradient(to right,#e34c26,#f06529);border-radius:2px;margin:0 auto 2.5rem}
+.info-card{border:1px solid rgba(82,43,91,0.1);border-radius:20px;padding:2rem;transition:var(--tr);box-shadow:0 4px 20px rgba(82,43,91,0.06);background:white;height:100%;position:relative;overflow:hidden}
+.info-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(to right,#e34c26,#f06529);transform:scaleX(0);transform-origin:left;transition:transform 0.4s ease}
+.info-card:hover::before{transform:scaleX(1)}
+.info-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.icon-box{width:56px;height:56px;background:linear-gradient(135deg,#fff4f0,#ffddd3);border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem}
+.icon-box i{font-size:1.5rem;color:#e34c26}
+.info-card h4{font-family:'Playfair Display',serif;color:var(--primary);margin-bottom:0.6rem}
+.code-block{background:#1e1e2e;border-radius:14px;padding:1.5rem;color:#cdd6f4;font-family:'Courier New',monospace;font-size:0.88rem;line-height:1.7;overflow-x:auto;margin:1rem 0}
+.tag{color:#f38ba8}.attr{color:#fab387}.val{color:#a6e3a1}.cm{color:#6c7086;font-style:italic}
+.topic-img{width:100%;height:280px;object-fit:cover;border-radius:16px;box-shadow:var(--shadow)}
+.tag-table{width:100%;border-collapse:collapse}
+.tag-table th{background:var(--primary);color:white;padding:0.75rem 1rem;font-weight:600;font-size:0.85rem}
+.tag-table td{padding:0.7rem 1rem;border-bottom:1px solid #f0e6f0;font-size:0.9rem;vertical-align:top}
+.tag-table tr:nth-child(even) td{background:var(--light)}
+.tag-badge{display:inline-block;background:#fff4f0;color:#e34c26;border:1px solid #ffd3c2;border-radius:6px;padding:2px 8px;font-family:monospace;font-size:0.85rem;font-weight:600}
+.live-demo{background:var(--light);border:2px dashed var(--accent);border-radius:16px;padding:2rem;margin:1.5rem 0}
+.live-demo h5{color:var(--primary);font-weight:600;margin-bottom:1rem;font-size:0.9rem;text-transform:uppercase;letter-spacing:1px}
+footer{background:var(--primary);color:rgba(255,255,255,0.85);padding:4rem 0 2rem}
+footer h6{color:white;font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:0.75rem;margin-bottom:1.2rem}
+footer a{color:rgba(255,255,255,0.6);text-decoration:none;display:block;margin-bottom:0.5rem;font-size:0.9rem;transition:var(--tr)}
+footer a:hover{color:var(--accent);padding-left:4px}
+.social-icon{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;background:rgba(255,255,255,0.08);border-radius:10px;color:white;font-size:0.95rem;margin-right:0.5rem;margin-bottom:0.5rem;transition:var(--tr)}
+.social-icon:hover{background:var(--secondary);color:white;transform:translateY(-3px)}
+.top-move{position:fixed;right:25px;bottom:25px;z-index:999;background:linear-gradient(135deg,var(--primary),var(--secondary));width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transition:var(--tr);box-shadow:0 4px 15px rgba(82,43,91,0.35)}
+.top-move.visible{opacity:1;pointer-events:all}
+.top-move i{color:white}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html">
+      <img src="logo.png" alt="Logo" width="46" height="46" class="logo-img">
+      <span class="d-none d-md-inline" style="color:white">Portfolio</span>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="fullstack.html">Full Stack</a></li>
+        <li class="nav-item"><a class="nav-link active" href="html.html">HTML</a></li>
+        <li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li>
+        <li class="nav-item"><a class="nav-link" href="js.html">JavaScript</a></li>
+        <li class="nav-item"><a class="nav-link" href="bs.html">Bootstrap</a></li>
+      </ul>
+      <div class="d-flex ms-3 gap-2 mt-3 mt-lg-0">
+      </div>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="hero-badge"><i class="fab fa-html5 me-1"></i> HTML5</span>
+    <h1 class="mt-2 mb-3">HyperText Markup Language</h1>
+    <p style="opacity:0.88;max-width:560px;font-size:1.05rem;font-weight:300">The foundation of every webpage on the internet. HTML defines the structure, meaning, and content of a web document.</p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+
+    <div class="row align-items-center g-5 mb-5">
+      <div class="col-lg-6">
+        <span class="section-eyebrow">Introduction</span>
+        <h2 class="section-title">What is HTML?</h2>
+        <p>HTML stands for <strong>HyperText Markup Language</strong>. It is the standard language used to create and structure content on the web. HTML tells the browser what each piece of content is — a heading, a paragraph, an image, a link — using special codes called <strong>tags</strong>.</p>
+        <p>HTML is not a programming language; it is a <em>markup language</em>. It does not perform logic or calculations. Instead, it annotates text so the browser understands how to display it.</p>
+        <p>Every website you have ever visited is built on HTML at its core. It works together with CSS (for styling) and JavaScript (for interactivity) to create the complete web experience.</p>
+      </div>
+      <div class="col-lg-6">
+        <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=700&auto=format&fit=crop&q=80" class="topic-img" alt="HTML Code on Screen">
+      </div>
+    </div>
+
+    <div class="text-center mb-2"><span class="section-eyebrow">Document Structure</span></div>
+    <h2 class="section-title text-center">Basic HTML Document</h2>
+    <div class="divider"></div>
+    <div class="row g-4 mb-5">
+      <div class="col-lg-7">
+        <p>Every HTML document follows a standard structure. Here is the skeleton of every web page:</p>
+        <div class="code-block"><span class="cm">&lt;!-- This is the document type declaration --&gt;</span>
+<span class="tag">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html</span> <span class="attr">lang=</span><span class="val">"en"</span><span class="tag">&gt;</span>
+
+<span class="tag">&lt;head&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">charset=</span><span class="val">"UTF-8"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name=</span><span class="val">"viewport"</span> <span class="attr">content=</span><span class="val">"width=device-width"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;title&gt;</span>My Web Page<span class="tag">&lt;/title&gt;</span>
+  <span class="tag">&lt;link</span> <span class="attr">rel=</span><span class="val">"stylesheet"</span> <span class="attr">href=</span><span class="val">"style.css"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/head&gt;</span>
+
+<span class="tag">&lt;body&gt;</span>
+  <span class="tag">&lt;h1&gt;</span>Welcome to My Website<span class="tag">&lt;/h1&gt;</span>
+  <span class="tag">&lt;p&gt;</span>This is a paragraph of text.<span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;a</span> <span class="attr">href=</span><span class="val">"about.html"</span><span class="tag">&gt;</span>About Me<span class="tag">&lt;/a&gt;</span>
+  <span class="tag">&lt;img</span> <span class="attr">src=</span><span class="val">"photo.jpg"</span> <span class="attr">alt=</span><span class="val">"My Photo"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/body&gt;</span>
+
+<span class="tag">&lt;/html&gt;</span></div>
+      </div>
+      <div class="col-lg-5">
+        <div class="info-card">
+          <h4>Breaking It Down</h4>
+          <p><span class="tag-badge">&lt;!DOCTYPE html&gt;</span><br>Tells the browser this is an HTML5 document.</p>
+          <p><span class="tag-badge">&lt;html&gt;</span><br>The root element — wraps the entire page.</p>
+          <p><span class="tag-badge">&lt;head&gt;</span><br>Contains metadata — not visible to the user. Includes title, character set, linked stylesheets, and meta tags for SEO.</p>
+          <p><span class="tag-badge">&lt;body&gt;</span><br>Everything inside here is visible in the browser — all your content, images, links, and text.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mb-2"><span class="section-eyebrow">Core Tags</span></div>
+    <h2 class="section-title text-center">Essential HTML Tags</h2>
+    <div class="divider"></div>
+    <div class="row g-4 mb-5">
+      <div class="col-md-4">
+        <div class="info-card">
+          <div class="icon-box"><i class="fas fa-heading"></i></div>
+          <h4>Headings & Text</h4>
+          <p>HTML has six heading levels from <span class="tag-badge">&lt;h1&gt;</span> (most important) to <span class="tag-badge">&lt;h6&gt;</span> (least important). Use <span class="tag-badge">&lt;p&gt;</span> for paragraphs, <span class="tag-badge">&lt;strong&gt;</span> for bold, and <span class="tag-badge">&lt;em&gt;</span> for italic text.</p>
+          <div class="code-block" style="font-size:0.8rem"><span class="tag">&lt;h1&gt;</span>Main Title<span class="tag">&lt;/h1&gt;</span>
+<span class="tag">&lt;h2&gt;</span>Subtitle<span class="tag">&lt;/h2&gt;</span>
+<span class="tag">&lt;p&gt;</span>A <span class="tag">&lt;strong&gt;</span>bold<span class="tag">&lt;/strong&gt;</span> word.<span class="tag">&lt;/p&gt;</span></div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="info-card">
+          <div class="icon-box"><i class="fas fa-link"></i></div>
+          <h4>Links & Images</h4>
+          <p>Use <span class="tag-badge">&lt;a&gt;</span> to create hyperlinks that connect pages. The <span class="tag-badge">href</span> attribute holds the URL. Use <span class="tag-badge">&lt;img&gt;</span> to embed images with a <span class="tag-badge">src</span> and <span class="tag-badge">alt</span> attribute for accessibility.</p>
+          <div class="code-block" style="font-size:0.8rem"><span class="tag">&lt;a</span> <span class="attr">href=</span><span class="val">"page.html"</span><span class="tag">&gt;</span>Click Me<span class="tag">&lt;/a&gt;</span>
+<span class="tag">&lt;img</span> <span class="attr">src=</span><span class="val">"photo.jpg"</span>
+     <span class="attr">alt=</span><span class="val">"Description"</span><span class="tag">&gt;</span></div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="info-card">
+          <div class="icon-box"><i class="fas fa-list"></i></div>
+          <h4>Lists</h4>
+          <p>HTML supports ordered lists <span class="tag-badge">&lt;ol&gt;</span> (numbered) and unordered lists <span class="tag-badge">&lt;ul&gt;</span> (bulleted). Each item inside uses <span class="tag-badge">&lt;li&gt;</span>. Lists can be nested inside each other.</p>
+          <div class="code-block" style="font-size:0.8rem"><span class="tag">&lt;ul&gt;</span>
+  <span class="tag">&lt;li&gt;</span>HTML<span class="tag">&lt;/li&gt;</span>
+  <span class="tag">&lt;li&gt;</span>CSS<span class="tag">&lt;/li&gt;</span>
+  <span class="tag">&lt;li&gt;</span>JavaScript<span class="tag">&lt;/li&gt;</span>
+<span class="tag">&lt;/ul&gt;</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+      <div class="col-md-6">
+        <div class="info-card">
+          <div class="icon-box"><i class="fas fa-table"></i></div>
+          <h4>Tables</h4>
+          <p>Tables display data in rows and columns. Use <span class="tag-badge">&lt;table&gt;</span>, <span class="tag-badge">&lt;tr&gt;</span> (table row), <span class="tag-badge">&lt;th&gt;</span> (header cell), and <span class="tag-badge">&lt;td&gt;</span> (data cell).</p>
+          <div class="code-block" style="font-size:0.8rem"><span class="tag">&lt;table&gt;</span>
+  <span class="tag">&lt;tr&gt;</span>
+    <span class="tag">&lt;th&gt;</span>Name<span class="tag">&lt;/th&gt;</span> <span class="tag">&lt;th&gt;</span>Score<span class="tag">&lt;/th&gt;</span>
+  <span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;tr&gt;</span>
+    <span class="tag">&lt;td&gt;</span>Aashna<span class="tag">&lt;/td&gt;</span> <span class="tag">&lt;td&gt;</span>95<span class="tag">&lt;/td&gt;</span>
+  <span class="tag">&lt;/tr&gt;</span>
+<span class="tag">&lt;/table&gt;</span></div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="info-card">
+          <div class="icon-box"><i class="fas fa-keyboard"></i></div>
+          <h4>Forms & Inputs</h4>
+          <p>Forms collect user input. Use <span class="tag-badge">&lt;form&gt;</span> as the container, and various <span class="tag-badge">&lt;input&gt;</span> types like text, email, password, checkbox, radio. <span class="tag-badge">&lt;button&gt;</span> submits the form.</p>
+          <div class="code-block" style="font-size:0.8rem"><span class="tag">&lt;form&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type=</span><span class="val">"text"</span> <span class="attr">placeholder=</span><span class="val">"Name"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type=</span><span class="val">"email"</span> <span class="attr">placeholder=</span><span class="val">"Email"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;button</span> <span class="attr">type=</span><span class="val">"submit"</span><span class="tag">&gt;</span>Send<span class="tag">&lt;/button&gt;</span>
+<span class="tag">&lt;/form&gt;</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mb-2"><span class="section-eyebrow">HTML5 Semantic Tags</span></div>
+    <h2 class="section-title text-center">Semantic HTML</h2>
+    <div class="divider"></div>
+    <div class="row align-items-center g-5 mb-5">
+      <div class="col-lg-6">
+        <p>Semantic HTML uses tags that describe the <em>meaning</em> of their content, not just their appearance. This makes your pages more accessible, easier to maintain, and better for SEO (search engines understand your content better).</p>
+        <table class="tag-table">
+          <tr><th>Tag</th><th>Purpose</th></tr>
+          <tr><td><span class="tag-badge">&lt;header&gt;</span></td><td>Top section of a page or section — usually contains logo and nav</td></tr>
+          <tr><td><span class="tag-badge">&lt;nav&gt;</span></td><td>Navigation links — helps screen readers identify menus</td></tr>
+          <tr><td><span class="tag-badge">&lt;main&gt;</span></td><td>The primary content of the page — only used once per page</td></tr>
+          <tr><td><span class="tag-badge">&lt;section&gt;</span></td><td>A thematic grouping of content with a heading</td></tr>
+          <tr><td><span class="tag-badge">&lt;article&gt;</span></td><td>Self-contained content like a blog post or news article</td></tr>
+          <tr><td><span class="tag-badge">&lt;aside&gt;</span></td><td>Sidebar content related to the main content</td></tr>
+          <tr><td><span class="tag-badge">&lt;footer&gt;</span></td><td>Bottom section with copyright, links, and contact info</td></tr>
+        </table>
+      </div>
+      <div class="col-lg-6">
+        <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=700&auto=format&fit=crop&q=80" class="topic-img" alt="Developer Coding HTML">
+        <div class="live-demo mt-3">
+          <h5>🎯 Live Demo — Try It!</h5>
+          <p style="font-size:0.88rem;color:#555;margin-bottom:1rem">Enter your name below and click the button to see JavaScript + HTML working together:</p>
+          <input type="text" id="nameIn" class="form-control mb-2" placeholder="Type your name...">
+          <button onclick="document.getElementById('nameOut').textContent='Hello, '+document.getElementById('nameIn').value+'! HTML + JS is awesome! 🎉'" class="btn btn-sm" style="background:var(--primary);color:white;border-radius:50px;padding:0.5rem 1.5rem">Say Hello</button>
+          <p id="nameOut" class="mt-2 fw-bold" style="color:var(--primary)"></p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4"><h6>Aashna Bhandari</h6><p style="font-size:0.85rem;color:rgba(255,255,255,0.5)">Full Stack Development Portfolio — learn, build, and grow through structured web development content.</p></div>
+      <div class="col-lg-2 col-6"><h6>Pages</h6><a href="index.html">Home</a><a href="fullstack.html">Full Stack</a><a href="html.html">HTML</a><a href="css.html">CSS</a><a href="js.html">JavaScript</a><a href="bs.html">Bootstrap</a></div>
+      <div class="col-lg-4"><h6>Connect</h6>
+        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/9779847237583" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <hr style="border-color:rgba(255,255,255,0.1);margin:2.5rem 0 1.5rem">
+    <p class="text-center" style="font-size:0.82rem;color:rgba(255,255,255,0.45)">&copy; 2026 Aashna Bhandari. All rights reserved.</p>
+  </div>
+</footer>
+<div class="top-move" id="move-top"><i class="fas fa-arrow-up"></i></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/js/bootstrap.bundle.min.js"></script>
+<script>const tb=document.getElementById('move-top');window.addEventListener('scroll',()=>tb.classList.toggle('visible',window.pageYOffset>300));tb.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));</script>
+</body>
+</html>

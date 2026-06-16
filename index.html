@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Full Stack Development portfolio showcasing HTML, CSS, JavaScript, Bootstrap and more by Aashna Bhandari">
+    <meta name="keywords" content="Full Stack Development, Web Development, Portfolio, HTML, CSS, JavaScript, Bootstrap">
+    <meta name="author" content="Aashna Bhandari">
+    <meta name="copyright" content="Copyright © 2025">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta2/css/all.min.css">
+    <!-- Google Fonts: Playfair Display + DM Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="assests/image/logo.png" type="image/x-icon">
+
+    <style>
+        :root {
+            --primary: #522B5B;
+            --secondary: #854F6C;
+            --accent: #DFB6B2;
+            --light: #F9F0F0;
+            --white: #ffffff;
+            --dark: #1a1a2e;
+            --text-muted: #6c757d;
+            --card-shadow: 0 10px 40px rgba(82,43,91,0.12);
+            --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--dark);
+            background: #fff;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ── NAVBAR ── */
+        .navbar {
+            background: rgba(82,43,91,0.97) !important;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.15);
+            padding: 0.75rem 0;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-img {
+            border-radius: 10px;
+            border: 2px solid rgba(255,255,255,0.15);
+            transition: var(--transition);
+        }
+
+        .logo-img:hover {
+            transform: scale(1.05);
+            border-color: var(--accent);
+        }
+
+        .nav-link {
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            transition: var(--transition);
+            position: relative;
+            padding: 0.5rem 0.85rem !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 50%;
+            transform: translateX(-50%);
+            width: 0; height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after { width: 60%; }
+
+        .btn-outline-light {
+            border-radius: 50px;
+            padding: 0.4rem 1.2rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .btn-register {
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 0.4rem 1.2rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-register:hover {
+            opacity: 0.88;
+            color: white;
+        }
+
+        /* ── HERO ── */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 60%, #c0768d 100%);
+            color: white;
+            padding: 7rem 0 5rem;
+            margin-top: 65px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -80px; right: -80px;
+            width: 420px; height: 420px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: -120px; left: -60px;
+            width: 300px; height: 300px;
+            background: rgba(255,255,255,0.04);
+            border-radius: 50%;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 50px;
+            padding: 0.35rem 1rem;
+            font-size: 0.8rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(6px);
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 5vw, 3.6rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-title span {
+            color: var(--accent);
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.88;
+            max-width: 480px;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        .hero-cta-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+        .btn-hero-primary {
+            background: white;
+            color: var(--primary);
+            border: none;
+            border-radius: 50px;
+            padding: 0.8rem 2rem;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: var(--transition);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .btn-hero-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+            color: var(--primary);
+        }
+
+        .btn-hero-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.5);
+            border-radius: 50px;
+            padding: 0.8rem 2rem;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .btn-hero-outline:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: white;
+            color: white;
+        }
+
+        .hero-img-wrap {
+            position: relative;
+        }
+
+        .hero-img-wrap img {
+            border-radius: 20px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+            width: 100%;
+            max-height: 440px;
+            object-fit: cover;
+        }
+
+        .hero-stat-pill {
+            position: absolute;
+            background: white;
+            border-radius: 16px;
+            padding: 0.85rem 1.2rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .hero-stat-pill.pill-1 { bottom: -20px; left: -30px; }
+        .hero-stat-pill.pill-2 { top: -20px; right: -20px; }
+
+        .stat-icon {
+            width: 40px; height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* ── ABOUT STRIP ── */
+        .about-strip {
+            background: var(--light);
+            padding: 4rem 0;
+            position: relative;
+        }
+
+        .about-strip .about-content {
+            max-width: 700px;
+        }
+
+        .about-strip h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .about-strip p {
+            color: #555;
+            font-size: 1.05rem;
+        }
+
+        /* ── SECTION HEADINGS ── */
+        .section-eyebrow {
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-divider {
+            width: 60px; height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            border-radius: 2px;
+            margin: 0 auto 2.5rem;
+        }
+
+        /* ── TECH CARDS ── */
+        .tech-section { padding: 5rem 0; }
+
+        .tech-card {
+            border: 1px solid rgba(82,43,91,0.08);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: 0 4px 20px rgba(82,43,91,0.06);
+            background: white;
+            height: 100%;
+            position: relative;
+        }
+
+        .tech-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .tech-card:hover::before { transform: scaleX(1); }
+
+        .tech-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--card-shadow);
+            border-color: rgba(82,43,91,0.15);
+        }
+
+        .tech-card-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .tech-card-body {
+            padding: 1.5rem;
+        }
+
+        .tech-icon-badge {
+            width: 52px; height: 52px;
+            background: linear-gradient(135deg, var(--light), #ede0f0);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .tech-icon-badge i {
+            font-size: 1.6rem;
+            color: var(--secondary);
+        }
+
+        .tech-card-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 0.6rem;
+        }
+
+        .tech-card-body p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .btn-card {
+            background: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+            border-radius: 50px;
+            padding: 0.45rem 1.3rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .btn-card:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        /* ── SKILLS BAR SECTION ── */
+        .skills-section {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 5rem 0;
+            color: white;
+        }
+
+        .skill-item { margin-bottom: 1.5rem; }
+
+        .skill-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .skill-bar {
+            height: 8px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .skill-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--accent), #f5d0cc);
+            border-radius: 10px;
+            animation: fillBar 1.5s ease forwards;
+        }
+
+        @keyframes fillBar { from { width: 0; } }
+
+        .skills-img {
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+        }
+
+        .skills-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+        }
+
+        /* ── FULLSTACK SHOWCASE ── */
+        .showcase-section { padding: 5rem 0; background: var(--light); }
+
+        .showcase-img {
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+        }
+
+        .showcase-text h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .showcase-text p {
+            color: #555;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .showcase-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .showcase-feature-icon {
+            width: 42px; height: 42px;
+            min-width: 42px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .showcase-feature h5 {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+            font-size: 0.95rem;
+        }
+
+        .showcase-feature p {
+            margin: 0;
+            font-size: 0.875rem;
+            color: #666;
+        }
+
+        /* ── TESTIMONIALS / QUOTE ── */
+        .quote-section {
+            padding: 4rem 0;
+            background: white;
+            text-align: center;
+        }
+
+        .quote-card {
+            max-width: 720px;
+            margin: 0 auto;
+            background: var(--light);
+            border-radius: 20px;
+            padding: 3rem 2.5rem;
+            position: relative;
+        }
+
+        .quote-card::before {
+            content: '"';
+            font-family: 'Playfair Display', serif;
+            font-size: 8rem;
+            color: var(--accent);
+            position: absolute;
+            top: -30px; left: 30px;
+            line-height: 1;
+            opacity: 0.5;
+        }
+
+        .quote-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--primary);
+            font-style: italic;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .quote-author {
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--primary);
+            color: rgba(255,255,255,0.85);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-brand h4 {
+            font-family: 'Playfair Display', serif;
+            color: white;
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-brand p {
+            font-size: 0.88rem;
+            max-width: 280px;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .footer-logo {
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            transition: var(--transition);
+        }
+
+        .footer-logo:hover { transform: scale(1.05); }
+
+        footer h6 {
+            color: white;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            margin-bottom: 1.2rem;
+        }
+
+        footer a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        footer a:hover { color: var(--accent); padding-left: 4px; }
+
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px; height: 38px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 10px;
+            color: white;
+            font-size: 0.95rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            background: var(--secondary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-divider {
+            border-color: rgba(255,255,255,0.1);
+            margin: 2.5rem 0 1.5rem;
+        }
+
+        .footer-bottom {
+            font-size: 0.82rem;
+            color: rgba(255,255,255,0.45);
+        }
+
+        /* ── BACK TO TOP ── */
+        .top-move {
+            position: fixed;
+            right: 25px; bottom: 25px;
+            z-index: 999;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(82,43,91,0.35);
+        }
+
+        .top-move.visible { opacity: 1; pointer-events: all; }
+        .top-move:hover { transform: translateY(-3px); }
+        .top-move i { color: white; font-size: 1.1rem; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 991px) {
+            .hero-stat-pill.pill-1,
+            .hero-stat-pill.pill-2 { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .hero-section { padding: 5rem 0 4rem; }
+        }
+    </style>
+
+    <title>Full Stack Development Portfolio | Aashna Bhandari</title>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">
+            <img src="logo.png" alt="Logo" width="46" height="46" class="logo-img">
+            <span class="d-none d-md-inline" style="color:white;">Portfolio</span>
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="fullstack.html">Full Stack</a></li>
+                <li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li>
+                <li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li>
+                <li class="nav-item"><a class="nav-link" href="js.html">JavaScript</a></li>
+                <li class="nav-item"><a class="nav-link" href="bs.html">Bootstrap</a></li>
+            </ul>
+            <div class="d-flex ms-3 gap-2 mt-3 mt-lg-0">
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6" data-aos="fade-right">
+                <span class="hero-badge">🚀 Full Stack Development</span>
+                <h1 class="hero-title">Build the Web,<br>Front to <span>Back</span></h1>
+                <p class="hero-subtitle">
+                    Explore a comprehensive learning portfolio covering the entire modern web stack — from pixel-perfect front-end designs to powerful server-side architectures. Every layer, demystified.
+                </p>
+                <div class="hero-cta-group">
+                    <a href="fullstack.html" class="btn-hero-primary">Explore Stack</a>
+                </div>
+            </div>
+            <div class="col-lg-6 d-none d-lg-block">
+                <div class="hero-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&auto=format&fit=crop&q=80"
+                         alt="Web Development Code" class="img-fluid">
+                    <!-- Stat pill 1 -->
+                    <div class="hero-stat-pill pill-1">
+                        <div class="stat-icon"><i class="fas fa-code"></i></div>
+                        <div>
+                            <div class="stat-num">5+</div>
+                            <div class="stat-label">Technologies</div>
+                        </div>
+                    </div>
+                    <!-- Stat pill 2 -->
+                    <div class="hero-stat-pill pill-2">
+                        <div class="stat-icon"><i class="fas fa-layer-group"></i></div>
+                        <div>
+                            <div class="stat-num">Full</div>
+                            <div class="stat-label">Stack Coverage</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── ABOUT STRIP ── -->
+<section class="about-strip">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div class="about-content">
+                    <span class="section-eyebrow">About This Portfolio</span>
+                    <h2>A Complete Journey Through Modern Web Development</h2>
+                    <p class="mt-3 mb-3">
+                        This portfolio was built to document and share every step of a full stack web development journey. Whether you're a complete beginner or sharpening your skills, you'll find structured content, real examples, and working code at every level.
+                    </p>
+                    <p>
+                        From writing your first HTML tag to building responsive interfaces with Bootstrap and adding life to pages with JavaScript — this is your one-stop resource for mastering the web.
+                    </p>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=700&auto=format&fit=crop&q=80"
+                     alt="Developer workspace" class="img-fluid rounded-4 shadow"
+                     style="width:100%; height:320px; object-fit:cover;">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── TECH CARDS ── -->
+<section class="tech-section">
+    <div class="container">
+        <div class="text-center mb-2">
+            <span class="section-eyebrow">What You'll Learn</span>
+        </div>
+        <h2 class="section-title text-center">Core Web Technologies</h2>
+        <div class="section-divider"></div>
+        <p class="text-center text-muted mb-5" style="max-width:600px; margin:0 auto 3rem;">
+            Master the essential building blocks of the modern web. Each technology is covered with clear explanations, practical examples, and hands-on demonstrations.
+        </p>
+
+        <div class="row g-4">
+            <!-- HTML -->
+            <div class="col-md-6 col-lg-3">
+                <div class="tech-card">
+                    <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=600&auto=format&fit=crop&q=80"
+                         class="tech-card-img" alt="HTML Code">
+                    <div class="tech-card-body">
+                        <div class="tech-icon-badge">
+                            <i class="fab fa-html5"></i>
+                        </div>
+                        <h3>HTML5</h3>
+                        <p>The backbone of every web page. Learn semantic markup, document structure, forms, multimedia, and accessibility best practices.</p>
+                        <a href="html.html" class="btn-card">Explore HTML →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CSS -->
+            <div class="col-md-6 col-lg-3">
+                <div class="tech-card">
+                    <img src="https://images.unsplash.com/photo-1507721999472-8ed4421c4af2?w=600&auto=format&fit=crop&q=80"
+                         class="tech-card-img" alt="CSS Styling">
+                    <div class="tech-card-body">
+                        <div class="tech-icon-badge">
+                            <i class="fab fa-css3-alt"></i>
+                        </div>
+                        <h3>CSS3</h3>
+                        <p>Transform plain HTML into stunning designs. Master Flexbox, Grid, animations, transitions, and responsive design with media queries.</p>
+                        <a href="css.html" class="btn-card">Explore CSS →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JavaScript -->
+            <div class="col-md-6 col-lg-3">
+                <div class="tech-card">
+                    <img src="https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=600&auto=format&fit=crop&q=80"
+                         class="tech-card-img" alt="JavaScript">
+                    <div class="tech-card-body">
+                        <div class="tech-icon-badge">
+                            <i class="fab fa-js-square"></i>
+                        </div>
+                        <h3>JavaScript</h3>
+                        <p>Bring your pages to life. Learn DOM manipulation, events, ES6+ features, async/await, APIs, and the logic that powers modern web apps.</p>
+                        <a href="js.html" class="btn-card">Explore JS →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bootstrap -->
+            <div class="col-md-6 col-lg-3">
+                <div class="tech-card">
+                    <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=600&auto=format&fit=crop&q=80"
+                         class="tech-card-img" alt="Bootstrap Framework">
+                    <div class="tech-card-body">
+                        <div class="tech-icon-badge">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <h3>Bootstrap 5</h3>
+                        <p>Build professional, responsive websites faster. Use Bootstrap's grid system, pre-built components, and utilities to speed up your workflow.</p>
+                        <a href="bs.html" class="btn-card">Explore Bootstrap →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── SKILLS BARS ── -->
+<section class="skills-section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=700&auto=format&fit=crop&q=80"
+                     alt="Developer at work" class="skills-img">
+            </div>
+            <div class="col-lg-6">
+                <span class="section-eyebrow" style="color:var(--accent);">Technology Proficiency</span>
+                <h2 class="mt-1 mb-4">Skills at a Glance</h2>
+                <p class="mb-4" style="opacity:0.8; font-weight:300;">
+                    This portfolio covers a broad range of technologies. Here's a snapshot of the depth of content available across each area of the web stack.
+                </p>
+
+                <div class="skill-item">
+                    <div class="skill-label"><span>HTML5</span><span>95%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-label"><span>CSS3 & Animations</span><span>88%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-label"><span>JavaScript (ES6+)</span><span>82%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-label"><span>Bootstrap 5</span><span>90%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-label"><span>Responsive Design</span><span>93%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" style="width:93%"></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── FULLSTACK SHOWCASE ── -->
+<section class="showcase-section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6 order-lg-2">
+                <img src="https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?w=700&auto=format&fit=crop&q=80"
+                     alt="Full Stack Architecture" class="showcase-img">
+            </div>
+            <div class="col-lg-6 order-lg-1 showcase-text">
+                <span class="section-eyebrow">The Big Picture</span>
+                <h2>Understanding the Full Stack</h2>
+                <p>
+                    Full stack development means mastering both what users see (the front-end) and the systems that power it behind the scenes (the back-end). A full stack developer can build an entire web application independently.
+                </p>
+                <p>
+                    This portfolio connects the dots — showing how HTML structures content, CSS gives it style, JavaScript adds behavior, and frameworks like Bootstrap accelerate the entire process.
+                </p>
+
+                <div class="mt-4">
+                    <div class="showcase-feature">
+                        <div class="showcase-feature-icon"><i class="fas fa-desktop"></i></div>
+                        <div>
+                            <h5>Front-End Development</h5>
+                            <p>User interfaces, layouts, interactions — everything a visitor sees and touches in their browser.</p>
+                        </div>
+                    </div>
+                    <div class="showcase-feature">
+                        <div class="showcase-feature-icon"><i class="fas fa-server"></i></div>
+                        <div>
+                            <h5>Back-End Concepts</h5>
+                            <p>Servers, databases, APIs — the infrastructure that stores and processes data behind the scenes.</p>
+                        </div>
+                    </div>
+                    <div class="showcase-feature">
+                        <div class="showcase-feature-icon"><i class="fas fa-mobile-alt"></i></div>
+                        <div>
+                            <h5>Responsive by Default</h5>
+                            <p>Every example in this portfolio is built with mobile-first principles and cross-device compatibility.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="fullstack.html" class="btn mt-3"
+                   style="background:var(--primary);color:white;border-radius:50px;padding:0.75rem 2rem;font-weight:600;">
+                    Explore Full Stack →
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── QUOTE ── -->
+<section class="quote-section">
+    <div class="container">
+        <div class="quote-card">
+            <p class="quote-text">
+                The best investment you can make as a developer is learning how everything fits together — from the DOM to the database. That's the power of full stack thinking.
+            </p>
+            <p class="quote-author">— </p>
+        </div>
+    </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="footer-brand">
+                    <img src="logo.png" alt="Logo" width="56" class="footer-logo">
+                    <h4>Aashna Bhandari</h4>
+                    <p>A full stack development portfolio built to teach, inspire, and demonstrate real-world web skills — from foundation to production.</p>
+                </div>
+            </div>
+            <div class="col-lg-2 col-6">
+                <h6>Pages</h6>
+                <a href="index.html">Home</a>
+                <a href="fullstack.html">Full Stack</a>
+                <a href="html.html">HTML</a>
+                <a href="css.html">CSS</a>
+                <a href="js.html">JavaScript</a>
+                <a href="bs.html">Bootstrap</a>
+            </div>
+            <div class="col-lg-2 col-6">
+            </div>
+            <div class="col-lg-4">
+                <h6>Connect</h6>
+                <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/9779847237583" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                <p class="mt-3" style="font-size:0.85rem;color:rgba(255,255,255,0.5);">
+                    Have a question or want to collaborate? Reach out on any of these platforms — always happy to connect with fellow developers.
+                </p>
+            </div>
+        </div>
+        <hr class="footer-divider">
+        <div class="footer-bottom text-center">
+            <p>&copy; 2026 Aashna Bhandari. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ── BACK TO TOP ── -->
+<div class="top-move" id="move-top">
+    <i class="fas fa-arrow-up"></i>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // Back to top
+    const topButton = document.getElementById('move-top');
+    window.addEventListener('scroll', () => {
+        topButton.classList.toggle('visible', window.pageYOffset > 300);
+    });
+    topButton.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Skill bars animate on scroll
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.querySelectorAll('.skill-fill').forEach(bar => {
+                    bar.style.animation = 'fillBar 1.4s ease forwards';
+                });
+            }
+        });
+    }, { threshold: 0.3 });
+    document.querySelector('.skills-section') && observer.observe(document.querySelector('.skills-section'));
+</script>
+</body>
+</html>
